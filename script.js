@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncTheme = () => {
     const dark = root.dataset.theme === 'dark';
     themeToggle.setAttribute('aria-pressed', String(dark));
-    $('#theme-icon').textContent = dark ? '☀️' : '🌙';
+    $('#theme-icon').textContent = dark ? '☀' : '☾';
     $('#theme-text').textContent = dark ? 'Modo Claro' : 'Modo Escuro';
     $('meta[name="theme-color"]').content = dark ? '#0B1120' : '#0F4C5C';
   };
@@ -254,10 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   checkout.addEventListener('click', () => {
-    checkoutMsg.textContent = 'Pedido confirmado! Um consultor enviará os detalhes do Bike Fit por e-mail.';
-    cart = [];
-    renderCart();
-    setTimeout(() => { checkoutMsg.textContent = ''; closeModal('cart-modal'); }, 2200);
+    checkoutMsg.textContent = 'Demonstração: nenhum pedido foi feito e nenhum pagamento foi processado.';
   });
   renderCart();
 
@@ -301,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
           frame: 'Alumínio Ultralight com geometria Endurance',
           suspension: 'Garfo em Fibra de Carbono',
           groupset: 'Shimano Tiagra 4700 20 velocidades',
-          brakes: 'Disco Mecânico/Hidráulico TRP Spyre'
+          brakes: 'Disco mecânico TRP Spyre'
       },
       '6': {
           title: 'Veloce Commuter Classic 7v',
@@ -320,39 +317,14 @@ document.addEventListener('DOMContentLoaded', () => {
     openModal('details-modal', btn);
   }));
 
-  // ===== 7. MODAIS (foco preso, retorno de foco, Esc e bloqueio de rolagem) =====
-  let lastFocus = null;
+  // ===== 7. MODAIS (<dialog> nativo: foco preso, Esc e retorno de foco feitos pelo navegador) =====
+  function openModal(id) { document.getElementById(id).showModal(); }
+  function closeModal(id) { document.getElementById(id).close(); }
 
-  function openModal(id, opener) {
-    const m = document.getElementById(id);
-    lastFocus = opener || document.activeElement;
-    m.classList.remove('hidden');
-    document.body.classList.add('modal-open');
-    (m.querySelector('input') || m.querySelector('.close-modal')).focus();
-  }
-
-  function closeModal(id) {
-    document.getElementById(id).classList.add('hidden');
-    if (!$('.modal-backdrop:not(.hidden)')) document.body.classList.remove('modal-open');
-    if (lastFocus) lastFocus.focus();
-  }
-
-  $('#open-login-btn').addEventListener('click', (e) => openModal('login-modal', e.currentTarget));
-  cartBtn.addEventListener('click', (e) => openModal('cart-modal', e.currentTarget));
+  $('#open-login-btn').addEventListener('click', () => openModal('login-modal'));
+  cartBtn.addEventListener('click', () => openModal('cart-modal'));
   $$('.close-modal').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
-  $$('.modal-backdrop').forEach((b) => b.addEventListener('click', (e) => { if (e.target === b) closeModal(b.id); }));
-
-  document.addEventListener('keydown', (e) => {
-    const open = $('.modal-backdrop:not(.hidden)');
-    if (!open) return;
-    if (e.key === 'Escape') { closeModal(open.id); return; }
-    if (e.key !== 'Tab') return;
-    const f = $$('a[href], button:not([disabled]), input, select, textarea', open).filter((x) => x.offsetParent !== null);
-    const first = f[0];
-    const last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
+  $$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
 
   // ===== 8. FORMULÁRIOS COM VALIDAÇÃO POR CAMPO =====
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -393,17 +365,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const userGreeting = $('#user-greeting');
-  const savedUser = store.get('veloce-user');
-  if (savedUser) userGreeting.textContent = `Olá, ${savedUser}`;
 
   $('#login-form').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validate({ 'login-email': emailRule, 'login-password': (v) => (v.length < 6 ? 'A senha precisa ter ao menos 6 caracteres.' : '') })) return;
     const name = $('#login-email').value.trim().split('@')[0];
-    if ($('#remember-me').checked) store.set('veloce-user', name);
-    $('#login-feedback').textContent = `Bem-vindo, ${name}! Autenticação concluída.`;
-    userGreeting.textContent = `Olá, ${name}`;
-    setTimeout(() => { closeModal('login-modal'); $('#login-feedback').textContent = ''; }, 1200);
+    $('#login-feedback').textContent = 'Demonstração: nenhuma autenticação real foi feita. Nada foi enviado ou salvo.';
+    userGreeting.textContent = `${name} (demo)`;
+    $('#login-form').reset();
+    setTimeout(() => { closeModal('login-modal'); $('#login-feedback').textContent = ''; }, 2800);
   });
 
   const contact = $('#contact-form');
@@ -421,7 +391,21 @@ document.addEventListener('DOMContentLoaded', () => {
       contactMsg.textContent = 'Corrija os campos destacados e envie novamente.';
       return;
     }
-    contactMsg.textContent = `Obrigado, ${$('#nome').value.trim().split(' ')[0]}! Recebemos sua solicitação e retornamos em breve.`;
+    contactMsg.textContent = 'Demonstração: os campos são válidos, mas nenhuma mensagem foi enviada.';
     contact.reset();
   });
+
+  // ===== 9. DETALHES DE INTERFACE =====
+  const header = $('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Imagem externa indisponível: troca por um desenho local para não deixar buraco no layout
+  const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23dfe7ea'/%3E%3Cg fill='none' stroke='%230f4c5c' stroke-width='8'%3E%3Ccircle cx='190' cy='230' r='70'/%3E%3Ccircle cx='410' cy='230' r='70'/%3E%3Cpath d='M190 230l70-90h90l60 90M260 140l-30 90'/%3E%3C/g%3E%3C/svg%3E";
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && img.src !== fallback) { img.removeAttribute('srcset'); img.src = fallback; }
+  }, true);
+  $$('img').forEach((img) => { if (img.complete && img.naturalWidth === 0 && img.src) img.dispatchEvent(new Event('error')); });
 });

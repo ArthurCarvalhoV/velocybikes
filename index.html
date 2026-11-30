@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="VeloceBikes - E-commerce especializado em bicicletas de alta performance (MTB, Speed, Urbanas e E-Bikes) com acessibilidade WCAG 2.1 AA.">
-    <title>VeloceBikes | Alta Performance e Mobilidade Sustentável</title>
+    <meta name="description" content="VeloceBikes é um projeto acadêmico: uma loja fictícia de bicicletas MTB, speed, urbanas e e-bikes. Produtos, preços e serviços são ilustrativos.">
+    <title>VeloceBikes | Loja fictícia de bicicletas (projeto acadêmico)</title>
     <meta name="theme-color" content="#0F4C5C">
     <meta name="color-scheme" content="light dark">
-    <meta property="og:title" content="VeloceBikes | Alta Performance e Mobilidade Sustentável">
+    <meta property="og:title" content="VeloceBikes | Loja fictícia de bicicletas (projeto acadêmico)">
     <meta property="og:type" content="website">
+    <meta property="og:description" content="Loja fictícia de bicicletas criada em um projeto acadêmico. Catálogo, carrinho e login são demonstrações.">
+    <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚲%3C/text%3E%3C/svg%3E">
     <script>
     /* Aplica tema, contraste e fonte antes da primeira pintura (evita "flash") */
@@ -20,19 +22,21 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Link de Pular para Conteúdo (WCAG 2.4.1) -->
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-    <!-- Barra Superior de Acessibilidade WCAG 2.1 AA -->
+    <p class="demo-bar">Projeto acadêmico: loja fictícia. Preços, serviços e contatos são ilustrativos; carrinho, login e formulário são demonstrações.</p>
+
+    <!-- Barra de ferramentas de acessibilidade -->
     <div class="a11y-bar" role="region" aria-label="Ferramentas de Acessibilidade">
         <div class="container a11y-container">
-            <span class="a11y-label">Acessibilidade WCAG 2.1 AA:</span>
+            <span class="a11y-label">Acessibilidade:</span>
             <div class="a11y-controls">
                 <button id="theme-toggle" class="a11y-btn" aria-pressed="false" title="Alternar entre Modo Claro e Modo Escuro">
-                    <span id="theme-icon" aria-hidden="true">🌙</span>
+                    <span id="theme-icon" aria-hidden="true">☾</span>
                     <span id="theme-text">Modo Escuro</span>
                 </button>
                 <button id="font-decrease" class="a11y-btn" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A-</button>
@@ -49,7 +53,7 @@
     <header class="site-header">
         <div class="container header-container">
             <a href="#" class="logo" aria-label="VeloceBikes Página Inicial">
-                <span class="logo-icon" aria-hidden="true">🚲</span>
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="2.5"/><path d="M16 4v9.5M16 18.5V28M4 16h9.5M18.5 16H28"/></svg>
                 <span class="logo-text">Veloce<strong>Bikes</strong></span>
             </a>
 
@@ -59,34 +63,36 @@
                     <li><a href="#catalogo">Catálogo</a></li>
                     <li><a href="#diferenciais">Diferenciais</a></li>
                     <li><a href="#contato">Contato</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
                 <button id="menu-toggle" class="btn btn-outline menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
                 <button id="open-login-btn" class="btn btn-outline" aria-haspopup="dialog">
-                    <span id="user-greeting">Entrar / Conta</span>
+                    <span id="user-greeting">Entrar</span>
                 </button>
                 <button id="open-cart-btn" class="btn btn-primary" aria-haspopup="dialog" aria-label="Abrir carrinho de compras com 0 itens">
-                    🛒 Carrinho (<span id="cart-count">0</span>)
+                    Carrinho (<span id="cart-count">0</span>)
                 </button>
             </div>
         </div>
     </header>
 
     <main id="main-content">
+        <h1 class="sr-only">VeloceBikes: loja fictícia de bicicletas MTB, speed, urbanas e e-bikes</h2>
         <!-- Seção 1: Carrossel de Destaques -->
         <section id="destaques" class="carousel-section" aria-roledescription="carrossel" aria-label="Destaques e Promoções">
             <div class="carousel-container">
                 <div class="carousel-slides" id="carousel-slides">
                     <!-- Slide 1 -->
                     <article class="carousel-slide active" aria-hidden="false">
-                        <img fetchpriority="high" src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1400&q=80" alt="Ciclista percorrendo trilha em montanha com bicicleta Mountain Bike Pro">
+                        <img fetchpriority="high" src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1400&q=80" srcset="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&w=1400&q=80 1400w" sizes="100vw" width="1400" height="700" alt="Ciclista percorrendo trilha em montanha com bicicleta Mountain Bike Pro">
                         <div class="slide-overlay">
                             <div class="container">
-                                <span class="badge">Lançamento 2026</span>
-                                <h1>Domine Qualquer Terreno com a Linha Trail X-Pro</h1>
-                                <p>Quadro em fibra de carbono T800 ultraleve, suspensão a ar de 140mm e transmissão eletrônica de 12 velocidades.</p>
+                                <span class="badge">Destaque</span>
+                                <h2 class="slide-title">Domine Qualquer Terreno com a Linha Trail X-Pro</h2>
+                                <p>Quadro de carbono T800, suspensão a ar de 140 mm e transmissão Shimano Deore XT de 12 velocidades.</p>
                                 <a href="#catalogo" class="btn btn-accent">Explorar Mountain Bikes</a>
                             </div>
                         </div>
@@ -94,12 +100,12 @@
 
                     <!-- Slide 2 -->
                     <article class="carousel-slide" aria-hidden="true">
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1400&q=80" alt="Bicicleta de estrada aerodinâmica estacionada ao pôr do sol">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1400&q=80" srcset="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1400&q=80 1400w" sizes="100vw" width="1400" height="700" alt="Bicicleta de estrada aerodinâmica estacionada ao pôr do sol">
                         <div class="slide-overlay">
                             <div class="container">
                                 <span class="badge">Alta Velocidade</span>
-                                <h1>Aerodinâmica Pura na Estrada: Série AeroCarbon</h1>
-                                <p>Projetada em túnel de vento para máxima eficiência energética em longas distâncias e competições.</p>
+                                <h2 class="slide-title">Aerodinâmica Pura na Estrada: Série AeroCarbon</h2>
+                                <p>Quadro aero de carbono, grupo Shimano 105 Di2 eletrônico e freios hidráulicos a disco.</p>
                                 <a href="#catalogo" class="btn btn-accent">Ver Modelos Speed</a>
                             </div>
                         </div>
@@ -107,12 +113,12 @@
 
                     <!-- Slide 3 -->
                     <article class="carousel-slide" aria-hidden="true">
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1400&q=80" alt="Bicicleta urbana elétrica moderna em ciclovia arborizada">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1400&q=80" srcset="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1400&q=80 1400w" sizes="100vw" width="1400" height="700" alt="Bicicleta urbana elétrica moderna em ciclovia arborizada">
                         <div class="slide-overlay">
                             <div class="container">
                                 <span class="badge">Mobilidade Urbana</span>
-                                <h1>Transforme Seu Trajeto Diário com E-Bikes Inteligentes</h1>
-                                <p>Autonomia de até 90 km, bateria integrada removível e iluminação LED automática.</p>
+                                <h2 class="slide-title">Transforme Seu Trajeto Diário com E-Bikes Inteligentes</h2>
+                                <p>Motor central de 500 W, bateria de 48 V com autonomia de até 90 km e painel LCD.</p>
                                 <a href="#catalogo" class="btn btn-accent">Conhecer Urban & E-Bikes</a>
                             </div>
                         </div>
@@ -169,12 +175,11 @@
                 <div class="product-grid" id="product-grid">
                     <!-- Cartão 1 -->
                     <article class="product-card" data-id="1" data-category="mtb" data-price="12890" data-title="Veloce Trail X-Pro Carbon Aro 29">
-                        <div class="card-badge">Mais Vendida</div>
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=600&q=80" alt="Bicicleta Veloce Trail X-Pro Carbon preta e laranja">
+                        <div class="card-badge">Destaque</div>
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=600&q=80" width="600" height="400" alt="Bicicleta Veloce Trail X-Pro Carbon preta e laranja">
                         <div class="card-body">
                             <div class="card-meta">
                                 <span class="card-category">Mountain Bike</span>
-                                <span class="card-rating" aria-label="Avaliação 4.9 de 5 estrelas">★ 4.9</span>
                             </div>
                             <h3>Veloce Trail X-Pro Carbon</h3>
                             <p class="card-specs">Quadro Carbono T800 • Suspensão RockShox 140mm • Shimano Deore XT 12v</p>
@@ -189,7 +194,7 @@
                                 <div class="price-box">
                                     <span class="price-old">R$ 14.990,00</span>
                                     <span class="price-current">R$ 12.890,00</span>
-                                    <span class="price-installment">ou 12x de R$ 1.074,16</span>
+                                    <span class="price-installment">ou 12x de R$ 1.074,17</span>
                                 </div>
                                 <div class="card-actions">
                                     <button class="btn btn-outline btn-sm view-details" data-id="1" aria-label="Ver ficha técnica da Veloce Trail X-Pro Carbon">Detalhes</button>
@@ -201,12 +206,11 @@
 
                     <!-- Cartão 2 -->
                     <article class="product-card" data-id="2" data-category="speed" data-price="16490" data-title="Veloce AeroCarbon RS 700c">
-                        <div class="card-badge">Novo 2026</div>
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80" alt="Bicicleta Speed Veloce AeroCarbon RS">
+                        <div class="card-badge">Novo</div>
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=600&q=80" width="600" height="400" alt="Bicicleta Speed Veloce AeroCarbon RS">
                         <div class="card-body">
                             <div class="card-meta">
                                 <span class="card-category">Speed / Estrada</span>
-                                <span class="card-rating" aria-label="Avaliação 5.0 de 5 estrelas">★ 5.0</span>
                             </div>
                             <h3>Veloce AeroCarbon RS</h3>
                             <p class="card-specs">Quadro Aero Carbono • Grupo Shimano 105 Di2 Eletrônico • Freios Hidráulicos</p>
@@ -220,7 +224,7 @@
                                 <div class="price-box">
                                     <span class="price-old">R$ 18.500,00</span>
                                     <span class="price-current">R$ 16.490,00</span>
-                                    <span class="price-installment">ou 12x de R$ 1.374,16</span>
+                                    <span class="price-installment">ou 12x de R$ 1.374,17</span>
                                 </div>
                                 <div class="card-actions">
                                     <button class="btn btn-outline btn-sm view-details" data-id="2" aria-label="Ver ficha técnica da Veloce AeroCarbon RS">Detalhes</button>
@@ -233,11 +237,10 @@
                     <!-- Cartão 3 -->
                     <article class="product-card" data-id="3" data-category="urbana" data-price="8490" data-title="Veloce E-City Volt 500W Elétrica">
                         <div class="card-badge badge-eco">Eco-Mobilidade</div>
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=600&q=80" alt="Bicicleta Elétrica Urbana Veloce E-City Volt">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=600&q=80" width="600" height="400" alt="Bicicleta Elétrica Urbana Veloce E-City Volt">
                         <div class="card-body">
                             <div class="card-meta">
                                 <span class="card-category">Urbana & E-Bike</span>
-                                <span class="card-rating" aria-label="Avaliação 4.8 de 5 estrelas">★ 4.8</span>
                             </div>
                             <h3>Veloce E-City Volt 500W</h3>
                             <p class="card-specs">Motor Central 500W • Bateria Lítio 48V (90km) • Bagageiro e Painel LCD</p>
@@ -261,11 +264,10 @@
 
                     <!-- Cartão 4 -->
                     <article class="product-card" data-id="4" data-category="mtb" data-price="2990" data-title="Veloce Peak Alumínio 6061 Aro 29">
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=600&q=80" alt="Bicicleta Mountain Bike Veloce Peak Alumínio">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&fit=crop&w=600&q=80" width="600" height="400" alt="Bicicleta Mountain Bike Veloce Peak Alumínio">
                         <div class="card-body">
                             <div class="card-meta">
                                 <span class="card-category">Mountain Bike</span>
-                                <span class="card-rating" aria-label="Avaliação 4.7 de 5 estrelas">★ 4.7</span>
                             </div>
                             <h3>Veloce Peak Alumínio 6061</h3>
                             <p class="card-specs">Alumínio Hidroformado • Trava no Guidão • Shimano Altus 24v • Aro 29</p>
@@ -279,7 +281,7 @@
                                 <div class="price-box">
                                     <span class="price-old">R$ 3.600,00</span>
                                     <span class="price-current">R$ 2.990,00</span>
-                                    <span class="price-installment">ou 12x de R$ 249,16</span>
+                                    <span class="price-installment">ou 12x de R$ 249,17</span>
                                 </div>
                                 <div class="card-actions">
                                     <button class="btn btn-outline btn-sm view-details" data-id="4" aria-label="Ver ficha técnica da Veloce Peak Alumínio 6061">Detalhes</button>
@@ -291,11 +293,10 @@
 
                     <!-- Cartão 5 -->
                     <article class="product-card" data-id="5" data-category="speed" data-price="7290" data-title="Veloce Strada Endurance Tiagra">
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=600&q=80" alt="Bicicleta Speed Veloce Strada Endurance">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1505705694340-019e1e335916?auto=format&fit=crop&w=600&q=80" width="600" height="400" alt="Bicicleta Speed Veloce Strada Endurance">
                         <div class="card-body">
                             <div class="card-meta">
                                 <span class="card-category">Speed / Estrada</span>
-                                <span class="card-rating" aria-label="Avaliação 4.8 de 5 estrelas">★ 4.8</span>
                             </div>
                             <h3>Veloce Strada Endurance</h3>
                             <p class="card-specs">Garfo em Carbono • Grupo Shimano Tiagra 20v • Geometria Conforto</p>
@@ -322,11 +323,10 @@
                     <!-- Cartão 6 -->
                     <article class="product-card" data-id="6" data-category="urbana" data-price="2490" data-title="Veloce Commuter Classic 7v">
                         <div class="card-badge badge-eco">Urbana</div>
-                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" alt="Bicicleta Urbana Veloce Commuter Classic">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=600&q=80" width="600" height="400" alt="Bicicleta Urbana Veloce Commuter Classic">
                         <div class="card-body">
                             <div class="card-meta">
                                 <span class="card-category">Urbana & E-Bike</span>
-                                <span class="card-rating" aria-label="Avaliação 4.6 de 5 estrelas">★ 4.6</span>
                             </div>
                             <h3>Veloce Commuter Classic 7v</h3>
                             <p class="card-specs">Quadro Aço Chromoly • 7 Velocidades Shimano • Bagageiro e Para-lamas</p>
@@ -361,33 +361,29 @@
         <section id="diferenciais" class="info-cards-section">
             <div class="container">
                 <header class="section-header">
-                    <h2>Por que Escolher a VeloceBikes?</h2>
-                    <p>Compromisso técnico, segurança certificada ISO 4210 e suporte completo ao ciclista.</p>
+                    <h2>Diferenciais (ilustrativos)</h2>
+                    <p>Serviços imaginados para a loja fictícia. Nada aqui é oferta, garantia ou certificação real.</p>
                 </header>
 
                 <div class="info-grid">
                     <article class="info-card">
-                        <div class="info-icon" aria-hidden="true">🛠️</div>
-                        <h3>Bike Fit Gratuito</h3>
-                        <p>Ajuste ergonômico personalizado na entrega para prevenir lesões e maximizar sua potência de pedalada.</p>
+                        <h3>Bike fit na entrega</h3>
+                        <p>Exemplo de ajuste ergonômico da bicicleta ao ciclista. Serviço fictício, sem oferta real.</p>
                     </article>
 
                     <article class="info-card">
-                        <div class="info-icon" aria-hidden="true">🛡️</div>
-                        <h3>Garantia Vitalícia no Quadro</h3>
-                        <p>Todos os quadros em carbono e alumínio possuem certificação internacional e cobertura estrutural vitalícia.</p>
+                        <h3>Garantia do quadro</h3>
+                        <p>Exemplo de política que uma loja real poderia ter. Aqui não há garantia nem certificação reais.</p>
                     </article>
 
                     <article class="info-card">
-                        <div class="info-icon" aria-hidden="true">🚚</div>
-                        <h3>Entrega Técnica Pronta</h3>
-                        <p>Sua bicicleta chega pré-montada, regulada por mecânicos certificados e com seguro total de transporte.</p>
+                        <h3>Entrega montada</h3>
+                        <p>Exemplo de entrega com a bicicleta montada e regulada. Serviço fictício, sem entrega real.</p>
                     </article>
 
                     <article class="info-card">
-                        <div class="info-icon" aria-hidden="true">♻️</div>
                         <h3>Programa Trade-In</h3>
-                        <p>Use sua bicicleta usada como parte do pagamento na troca por qualquer modelo novo do nosso catálogo.</p>
+                        <p>Exemplo de troca de bicicleta usada na compra de uma nova. Serviço fictício.</p>
                     </article>
                 </div>
             </div>
@@ -397,13 +393,12 @@
         <section id="contato" class="contact-section">
             <div class="container contact-grid">
                 <div class="contact-info">
-                    <h2>Fale com Nossos Especialistas</h2>
-                    <p>Tem dúvidas sobre o tamanho ideal do quadro (S, M, L, XL) ou precisa de uma cotação personalizada? Envie sua mensagem.</p>
+                    <h2>Contato</h2>
+                    <p>Formulário demonstrativo: ele valida os campos, mas não envia mensagem para ninguém.</p>
                     <ul class="contact-details">
-                        <li><strong>Endereço:</strong> Setor de Indústrias Gráficas, Quadra 4 - Brasília/DF</li>
-                        <li><strong>Telefone / WhatsApp:</strong> (61) 3344-5566</li>
-                        <li><strong>E-mail:</strong> atendimento@velocebikes.com.br</li>
-                        <li><strong>Horário:</strong> Segunda a Sábado, das 08h às 19h</li>
+                        <li><strong>Endereço:</strong> loja virtual fictícia, sem endereço físico</li>
+                        <li><strong>Telefone:</strong> (00) 0000-0000 (exemplo)</li>
+                        <li><strong>E-mail:</strong> contato@exemplo.com (exemplo)</li>
                     </ul>
                 </div>
 
@@ -434,48 +429,68 @@
                         <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva sua altura, tipo de pedal desejado ou dúvida..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary btn-block">Enviar Solicitação</button>
+                    <button type="submit" class="btn btn-primary btn-block">Enviar (demonstração)</button>
                     <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
                 </form>
+            </div>
+        </section>
+
+        <!-- Seção 5: Sobre o projeto (destino de #sobre, #acessibilidade e #privacidade) -->
+        <section id="sobre" class="about-section">
+            <div class="container">
+                <header class="section-header">
+                    <h2>Sobre este projeto</h2>
+                    <p>A VeloceBikes é uma loja fictícia criada em um trabalho acadêmico de desenvolvimento web (CEUB).</p>
+                </header>
+                <div class="about-grid">
+                    <article>
+                        <h3>O que é demonstração</h3>
+                        <p>Produtos, preços, serviços, contatos e fotos são ilustrativos. Carrinho, login e formulário apenas simulam o fluxo: não há pedido, pagamento, conta nem envio de mensagens.</p>
+                    </article>
+                    <article id="acessibilidade">
+                        <h3>Acessibilidade</h3>
+                        <p>O site tem ajuste de fonte, alto contraste, tema escuro, navegação por teclado e respeita a preferência por menos movimento. Foi verificado com testes automatizados simples e revisão manual parcial. Não houve auditoria formal, então não declaramos conformidade com a WCAG.</p>
+                    </article>
+                    <article id="privacidade">
+                        <h3>Privacidade e dados</h3>
+                        <p>Não há servidor. O navegador guarda localmente só suas preferências (tema, contraste, fonte) e o carrinho demonstrativo. Senhas nunca são armazenadas e nenhum dado sai do seu dispositivo.</p>
+                    </article>
+                </div>
             </div>
         </section>
     </main>
 
     <!-- Modal 1: Página de Login / Cadastro -->
-    <div id="login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <dialog id="login-modal" aria-labelledby="login-modal-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 id="login-modal-title">Acesso do Ciclista</h2>
+                <h2 id="login-modal-title">Acesso do ciclista (demonstração)</h2>
                 <button class="close-modal" data-close="login-modal" aria-label="Fechar janela de login">&times;</button>
             </div>
             <form id="login-form" novalidate>
                 <div class="form-group">
                     <label for="login-email">E-mail cadastrado</label>
-                    <input type="email" id="login-email" required autocomplete="email" placeholder="ciclista@velocebikes.com.br">
+                    <input type="email" id="login-email" required autocomplete="email" autofocus placeholder="ciclista@velocebikes.com.br">
                 </div>
                 <div class="form-group">
                     <label for="login-password">Senha</label>
                     <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
                 </div>
-                <div class="form-options">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="remember-me"> Manter conectado
-                    </label>
-                    <a href="#recuperar" class="forgot-link">Esqueci minha senha</a>
-                </div>
-                <button type="submit" class="btn btn-primary btn-block">Entrar na Conta</button>
+                <p class="note">Não existe conta nem servidor: o login apenas simula o fluxo. Nada é enviado ou salvo.</p>
+                <button type="submit" class="btn btn-primary btn-block">Entrar (demonstração)</button>
                 <p id="login-feedback" class="form-feedback" role="status" aria-live="polite"></p>
             </form>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal 2: Carrinho de Compras Interativo -->
-    <div id="cart-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <dialog id="cart-modal" aria-labelledby="cart-modal-title">
         <div class="modal-content modal-lg">
             <div class="modal-header">
                 <h2 id="cart-modal-title">Seu Carrinho de Compras</h2>
                 <button class="close-modal" data-close="cart-modal" aria-label="Fechar carrinho">&times;</button>
             </div>
+            <p class="note">Carrinho demonstrativo: nenhum pedido é feito e nenhum pagamento é processado.</p>
             <div id="cart-items-container" class="cart-items-list">
                 <p class="empty-cart-msg">Seu carrinho está vazio no momento.</p>
             </div>
@@ -484,14 +499,14 @@
                     <span>Total Estimado:</span>
                     <strong id="cart-total-value">R$ 0,00</strong>
                 </div>
-                <button id="checkout-btn" class="btn btn-accent btn-block" disabled>Finalizar Pedido</button>
+                <button id="checkout-btn" class="btn btn-accent btn-block" disabled>Finalizar (demonstração)</button>
                 <p id="checkout-feedback" class="form-feedback" role="status" aria-live="polite"></p>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Modal 3: Detalhes Técnicos do Produto -->
-    <div id="details-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="details-modal-title">
+    <dialog id="details-modal" aria-labelledby="details-modal-title">
         <div class="modal-content modal-lg">
             <div class="modal-header">
                 <h2 id="details-modal-title">Ficha Técnica</h2>
@@ -499,42 +514,43 @@
             </div>
             <div id="details-body"></div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Rodapé Completo -->
     <footer class="site-footer">
         <div class="container footer-grid">
             <div class="footer-brand">
                 <span class="logo-text">Veloce<strong>Bikes</strong></span>
-                <p>Mobilidade, esporte e engenharia sobre duas rodas. Desenvolvido seguindo as diretrizes internacionais de acessibilidade WCAG 2.1 Nível AA.</p>
+                <p>Loja fictícia criada em um projeto acadêmico. Produtos, preços, serviços e contatos são ilustrativos.</p>
             </div>
 
             <div class="footer-links">
-                <h4>Navegação</h4>
+                <h2 class="footer-title">Navegação</h2>
                 <ul>
                     <li><a href="#destaques">Destaques</a></li>
                     <li><a href="#catalogo">Catálogo Completo</a></li>
                     <li><a href="#diferenciais">Nossos Diferenciais</a></li>
-                    <li><a href="#contato">Central de Atendimento</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#sobre">Sobre o projeto</a></li>
                 </ul>
             </div>
 
             <div class="footer-links">
-                <h4>Institucional & Acessibilidade</h4>
+                <h2 class="footer-title">Projeto</h2>
                 <ul>
-                    <li><a href="#wcag">Declaração de Acessibilidade WCAG</a></li>
-                    <li><a href="#garantia">Política de Garantia Vitalícia</a></li>
-                    <li><a href="#privacidade">Privacidade e LGPD</a></li>
+                    <li><a href="#sobre">Sobre o projeto</a></li>
+                    <li><a href="#acessibilidade">Acessibilidade</a></li>
+                    <li><a href="#privacidade">Privacidade e dados</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="container">
-                <p>&copy; 2026 VeloceBikes Comércio de Bicicletas Ltda. Todos os direitos reservados. Projeto Acadêmico - CEUB.</p>
+                <p>VeloceBikes: projeto acadêmico (CEUB), sem fins comerciais. Nenhuma empresa ou loja real está representada.</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
