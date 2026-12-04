@@ -276,10 +276,10 @@
       )}</dd><dt>Freios</dt><dd>${esc(s.brakes)}</dd></dl>
   <fieldset style="border:0;padding:0;margin:0"><legend><strong>Tamanho</strong> · <a href="faq.html#tamanho">guia de tamanhos</a></legend><div class="sizes">${p.sizes
     .map(
-      (z, i) => `<label><input type="radio" name="size" value="${esc(z)}"$ {
+      (z, i) => `<label><input type="radio" name="size" value="${esc(z)}"${
                 i?'':' checked'
             }
-            ><span>$ {
+            ><span>${
                 esc(z)
             }
             </span></label>`
