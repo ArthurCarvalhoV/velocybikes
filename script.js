@@ -541,13 +541,13 @@
               .map(
                 (
                   x
-                ) => `<div class="info-card" style="margin-bottom:1rem"><strong>$ {
+                ) => `<div class="info-card" style="margin-bottom:1rem"><strong>${
                 new Date(x.date).toLocaleDateString('pt-BR')
             }
-            </strong><p>$ {
+            </strong><p>${
                 x.items.map(i=>esc(P(i.id).name)+' ('+esc(i.size)+') ×'+i.qty).join('<br>')
             }
-            </p><strong>$ {
+            </p><strong>${
                 brl(x.items.reduce((s, i)=>s+P(i.id).price*i.qty, 0))
             }
             </strong></div>`
