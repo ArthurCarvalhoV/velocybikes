@@ -141,6 +141,168 @@
           </a>
         </div>
       </section>
+      <section
+        aria-label="Destaques da loja"
+        aria-roledescription="carousel"
+        class="carousel-section"
+        id="carrossel"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2>Destaques da semana</h2>
+          </header>
+          <div class="carousel" data-carousel>
+            <ul class="slides" aria-live="off">
+              <li
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 de 4"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&amp;fit=crop&amp;w=1400&amp;q=70"
+                  data-cat="mtb"
+                  alt="Bicicleta mountain bike preta e laranja"
+                />
+                <div class="slide-caption">
+                  <span class="card-label">Mountain Bike</span>
+                  <h3>Domine qualquer trilha</h3>
+                  <p>
+                    Quadro de carbono e suspensão de 140 mm para descidas
+                    técnicas.
+                  </p>
+                  <a class="btn btn-primary" href="catalogo.html?cat=mtb"
+                    >Ver mountain bikes</a
+                  >
+                </div>
+              </li>
+              <li
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 de 4"
+                hidden
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&amp;fit=crop&amp;w=1400&amp;q=70"
+                  data-cat="speed"
+                  alt="Bicicleta speed de estrada"
+                  loading="lazy"
+                />
+                <div class="slide-caption">
+                  <span class="card-label">Speed / Estrada</span>
+                  <h3>Velocidade com eficiência</h3>
+                  <p>
+                    Câmbio eletrônico e geometria aerodinâmica para ganhar
+                    quilômetros.
+                  </p>
+                  <a class="btn btn-primary" href="catalogo.html?cat=speed"
+                    >Ver bikes speed</a
+                  >
+                </div>
+              </li>
+              <li
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 de 4"
+                hidden
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&amp;fit=crop&amp;w=1400&amp;q=70"
+                  data-cat="urbana"
+                  alt="Bicicleta elétrica urbana"
+                  loading="lazy"
+                />
+                <div class="slide-caption">
+                  <span class="card-label">Urbana & E-Bike</span>
+                  <h3>Chegue sem suar</h3>
+                  <p>
+                    Motor de 500 W para o trajeto diário sem esforço e sem
+                    trânsito.
+                  </p>
+                  <a class="btn btn-primary" href="catalogo.html?cat=urbana"
+                    >Ver urbanas e e-bikes</a
+                  >
+                </div>
+              </li>
+              <li
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="4 de 4"
+                hidden
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&amp;fit=crop&amp;w=1400&amp;q=70"
+                  data-cat="mtb"
+                  alt="Ciclista em trilha com mountain bike"
+                  loading="lazy"
+                />
+                <div class="slide-caption">
+                  <span class="card-label">Entrega montada</span>
+                  <h3>Sai da loja pronta para pedalar</h3>
+                  <p>
+                    Regulada por mecânicos e com parcelamento em até 12x sem
+                    juros.
+                  </p>
+                  <a class="btn btn-primary" href="faq.html">Saiba mais</a>
+                </div>
+              </li>
+            </ul>
+            <div class="carousel-controls">
+              <button
+                type="button"
+                class="c-btn"
+                data-prev
+                aria-label="Slide anterior"
+              >
+                &#8249;
+              </button>
+              <button
+                type="button"
+                class="c-btn c-play"
+                data-toggle
+                aria-label="Pausar rotação automática"
+                aria-pressed="false"
+              >
+                Pausar
+              </button>
+              <div class="dots" role="group" aria-label="Escolher slide">
+                <button
+                  type="button"
+                  class="dot"
+                  aria-label="Ir para o slide 1"
+                  aria-current="true"
+                ></button
+                ><button
+                  type="button"
+                  class="dot"
+                  aria-label="Ir para o slide 2"
+                ></button
+                ><button
+                  type="button"
+                  class="dot"
+                  aria-label="Ir para o slide 3"
+                ></button
+                ><button
+                  type="button"
+                  class="dot"
+                  aria-label="Ir para o slide 4"
+                ></button>
+              </div>
+              <button
+                type="button"
+                class="c-btn"
+                data-next
+                aria-label="Próximo slide"
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
       <section>
         <div class="container">
           <header class="section-header">
@@ -183,6 +345,44 @@
             <h2>Em destaque</h2>
           </header>
           <div class="product-grid" data-products="featured"></div>
+        </div>
+      </section>
+      <section class="alt-bg">
+        <div class="container">
+          <header class="section-header">
+            <h2>Como escolher sua bike</h2>
+          </header>
+          <div class="info-grid">
+            <article class="info-card">
+              <h3>Terreno</h3>
+              <p>
+                Trilhas pedem suspensão e pneus largos (MTB); asfalto pede
+                leveza e aerodinâmica (speed); cidade pede conforto e
+                praticidade (urbana).
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Tamanho do quadro</h3>
+              <p>
+                O quadro certo evita dores e aumenta o controle. Consulte o
+                <a href="faq.html#tamanho">guia de tamanhos</a> com sua altura.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Câmbio e freios</h3>
+              <p>
+                Mais marchas ajudam em subidas e freios hidráulicos dão mais
+                segurança em descidas e na chuva.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Motor elétrico</h3>
+              <p>
+                As e-bikes ajudam no pedal e ampliam a autonomia, ideais para
+                trajetos longos ou com ladeiras.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
       <section>

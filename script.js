@@ -573,3 +573,96 @@
     }
   }
 })();
+
+/* ---- carrossel acessível: setas, pontos, teclado, pausa; sem autoplay se reduzir movimento ---- */
+(() => {
+  const c = document.querySelector("[data-carousel]");
+  if (!c) return;
+  const sl = [...c.querySelectorAll(".slide")],
+    dots = [...c.querySelectorAll(".dot")],
+    tg = c.querySelector("[data-toggle]"),
+    live = c.querySelector(".slides");
+  let i = 0,
+    timer = null,
+    userPaused = false;
+  const reduced = () => document.documentElement.dataset.motion === "off";
+  function show(n, focus) {
+    i = (n + sl.length) % sl.length;
+    sl.forEach((s, k) => {
+      s.hidden = k !== i;
+      s.classList.toggle("fade", k === i && !reduced());
+    });
+    dots.forEach((d, k) =>
+      k === i
+        ? d.setAttribute("aria-current", "true")
+        : d.removeAttribute("aria-current")
+    );
+  }
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
+  const start = () => {
+    stop();
+    if (!userPaused && !reduced()) timer = setInterval(() => show(i + 1), 6000);
+    live.setAttribute("aria-live", timer ? "off" : "polite");
+  };
+  function setPaused(p) {
+    userPaused = p;
+    tg.textContent = p ? "Reproduzir" : "Pausar";
+    tg.setAttribute(
+      "aria-label",
+      p ? "Retomar rotação automática" : "Pausar rotação automática"
+    );
+    tg.setAttribute("aria-pressed", p);
+    start();
+  }
+  c.querySelector("[data-prev]").onclick = () => {
+    show(i - 1);
+    start();
+  };
+  c.querySelector("[data-next]").onclick = () => {
+    show(i + 1);
+    start();
+  };
+  dots.forEach(
+    (d, k) =>
+      (d.onclick = () => {
+        show(k);
+        start();
+      })
+  );
+  tg.onclick = () => setPaused(!userPaused);
+  c.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      show(i - 1);
+      start();
+    } else if (e.key === "ArrowRight") {
+      show(i + 1);
+      start();
+    }
+  });
+  c.addEventListener("mouseenter", stop);
+  c.addEventListener("mouseleave", start);
+  c.addEventListener("focusin", stop);
+  c.addEventListener("focusout", start);
+  let x0 = null;
+  c.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), {
+    passive: true,
+  });
+  c.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 40) {
+      show(d < 0 ? i + 1 : i - 1);
+      start();
+    }
+    x0 = null;
+  });
+  new MutationObserver(start).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-motion"],
+  });
+  if (reduced()) setPaused(true);
+  else start();
+})();

@@ -1143,3 +1143,114 @@ thead th {
     grid-template-columns: 1fr;
   }
 }
+
+/* carrossel (WCAG 2.2.2 pausa, 2.1.1 teclado, 1.4.3 contraste) */
+.carousel {
+  position: relative;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--brand);
+  box-shadow: var(--sh);
+}
+.slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.slide {
+  position: relative;
+  margin: 0;
+}
+.slide[hidden] {
+  display: none;
+}
+.slide img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 48vw, 480px);
+  object-fit: cover;
+}
+.slide-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(1rem, 3vw, 2.2rem);
+  color: #fff;
+  background: linear-gradient(transparent, rgba(5, 15, 18, 0.92) 60%);
+}
+.slide-caption .card-label {
+  color: #ffb98f;
+}
+.slide-caption h3 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: #fff;
+}
+.slide-caption p {
+  margin: 0 0 1rem;
+  max-width: 46ch;
+  color: #eef4f3;
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  background: var(--brand);
+}
+.c-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: 600 1rem var(--fb);
+  cursor: pointer;
+}
+.c-btn:hover {
+  background: #fff;
+  color: #0a1a1f;
+}
+.dots {
+  display: flex;
+  gap: 0.25rem;
+}
+.dot {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.dot[aria-current="true"]::after {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.carousel :focus-visible {
+  outline: 3px solid #ffd400;
+}
+.slide.fade {
+  animation: slideIn 0.5s ease;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+[data-contrast="high"] .slide-caption {
+  background: #000;
+}
