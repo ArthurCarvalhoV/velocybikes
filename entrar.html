@@ -1,337 +1,397 @@
 <!DOCTYPE html>
 <html data-theme="light" lang="pt-BR">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   Entrar | VeloceBikes
-  </title>
-  <meta content="Acesse sua conta VeloceBikes para acompanhar pedidos e comprar mais r&aacute;pido." name="description"/>
-  <meta content="#0A1A1F" name="theme-color"/>
-  <meta content="Entrar | VeloceBikes" property="og:title"/>
-  <meta content="Acesse sua conta VeloceBikes para acompanhar pedidos e comprar mais r&aacute;pido." property="og:description"/>
-  <meta content="website" property="og:type"/>
-  <meta content="pt_BR" property="og:locale"/>
-  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚲%3C/text%3E%3C/svg%3E" rel="icon"/>
-  <script>
-   (function(){try{var d=document.documentElement,a=JSON.parse(localStorage.getItem('veloce-a11y'))||{},m=matchMedia;d.dataset.theme=(a.dark==null?m('(prefers-color-scheme: dark)').matches:a.dark)?'dark':'light';if(a.contrast)d.dataset.contrast='high';if(a.font)d.style.setProperty('--font-size-base',a.font+'px');d.dataset.spacing=a.spacing?'on':'off';d.dataset.links=a.links?'on':'off';d.dataset.readable=a.readable?'on':'off';d.dataset.motion=(a.motion||m('(prefers-reduced-motion: reduce)').matches)?'off':'on'}catch(e){}})()
-  </script>
-  <link href="https://fonts.googleapis.com" rel="preconnect"/>
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-  <link href="style.css" rel="stylesheet"/>
- </head>
- <body>
-  <a class="skip-link" href="#conteudo">
-   Pular para o conte&uacute;do
-  </a>
-  <div class="topbar">
-   Parcele em at&eacute; 12x sem juros e receba sua bike montada e regulada.
-  </div>
-  <header class="site-header">
-   <div class="container header-container">
-    <a aria-label="VeloceBikes, p&aacute;gina inicial" class="logo" href="index.html">
-     <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-width="2.5" viewbox="0 0 32 32">
-      <circle cx="16" cy="16" r="12">
-      </circle>
-      <circle cx="16" cy="16" r="2.5">
-      </circle>
-      <path d="M16 4v9.5M16 18.5V28M4 16h9.5M18.5 16H28">
-      </path>
-     </svg>
-     <span class="logo-text">
-      Veloce
-      <strong>
-       Bikes
-      </strong>
-     </span>
-    </a>
-    <nav aria-label="Principal" class="main-nav" id="main-nav">
-     <ul>
-      <li>
-       <a href="index.html">
-        In&iacute;cio
-       </a>
-      </li>
-      <li>
-       <a href="catalogo.html">
-        Cat&aacute;logo
-       </a>
-      </li>
-      <li>
-       <a href="faq.html">
-        Ajuda
-       </a>
-      </li>
-      <li>
-       <a href="sobre.html">
-        Sobre
-       </a>
-      </li>
-      <li>
-       <a href="contato.html">
-        Contato
-       </a>
-      </li>
-     </ul>
-    </nav>
-    <div class="header-actions">
-     <a class="hbtn" href="entrar.html" id="account-link">
-      Entrar
-     </a>
-     <a aria-label="Carrinho, 0 itens" class="hbtn hbtn-cart" href="carrinho.html" id="cart-link">
-      Carrinho
-      <span id="cart-count">
-       0
-      </span>
-     </a>
-     <button aria-controls="main-nav" aria-expanded="false" class="hbtn menu-toggle" id="menu-toggle" type="button">
-      Menu
-     </button>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Entrar | VeloceBikes</title>
+    <meta
+      content="Acesse sua conta VeloceBikes para acompanhar pedidos e comprar mais r&aacute;pido."
+      name="description"
+    />
+    <meta content="#0A1A1F" name="theme-color" />
+    <meta content="Entrar | VeloceBikes" property="og:title" />
+    <meta
+      content="Acesse sua conta VeloceBikes para acompanhar pedidos e comprar mais r&aacute;pido."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="pt_BR" property="og:locale" />
+    <link
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚲%3C/text%3E%3C/svg%3E"
+      rel="icon"
+    />
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement,
+            a = JSON.parse(localStorage.getItem("veloce-a11y")) || {},
+            m = matchMedia;
+          d.dataset.theme = (
+            a.dark == null ? m("(prefers-color-scheme: dark)").matches : a.dark
+          )
+            ? "dark"
+            : "light";
+          if (a.contrast) d.dataset.contrast = "high";
+          if (a.font) d.style.setProperty("--font-size-base", a.font + "px");
+          d.dataset.spacing = a.spacing ? "on" : "off";
+          d.dataset.links = a.links ? "on" : "off";
+          d.dataset.readable = a.readable ? "on" : "off";
+          d.dataset.motion =
+            a.motion || m("(prefers-reduced-motion: reduce)").matches
+              ? "off"
+              : "on";
+        } catch (e) {}
+      })();
+    </script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo"> Pular para o conte&uacute;do </a>
+    <div class="topbar">
+      Parcele em at&eacute; 12x sem juros e receba sua bike montada e regulada.
     </div>
-   </div>
-  </header>
-  <main id="conteudo">
-   <section class="auth-wrap">
-    <div class="auth" style="--art:url('https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&amp;fit=crop&amp;w=1200&amp;q=70')">
-     <div class="auth-art">
-      <h2>
-       Pedale com a gente
-      </h2>
-      <p>
-       Entre para acompanhar seus pedidos e acelerar suas pr&oacute;ximas compras.
-      </p>
-     </div>
-     <div class="auth-card">
-      <h1>
-       Entrar
-      </h1>
-      <p class="lead">
-       Use o e-mail e a senha do seu cadastro.
-      </p>
-      <form id="login-form" novalidate="">
-       <div class="form-group">
-        <label for="email">
-         E-mail
-        </label>
-        <input autocomplete="email" id="email" required="" type="email"/>
-       </div>
-       <div class="form-group">
-        <label for="senha">
-         Senha
-        </label>
-        <div class="pw">
-         <input autocomplete="current-password" id="senha" required="" type="password"/>
-         <button aria-label="Mostrar senha" class="pw-toggle" data-target="senha" type="button">
-          Mostrar
-         </button>
-        </div>
-       </div>
-       <div class="auth-links">
-        <a href="recuperar-senha.html">
-         Esqueci minha senha
+    <header class="site-header">
+      <div class="container header-container">
+        <a
+          aria-label="VeloceBikes, p&aacute;gina inicial"
+          class="logo"
+          href="index.html"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            focusable="false"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewbox="0 0 32 32"
+          >
+            <circle cx="16" cy="16" r="12"></circle>
+            <circle cx="16" cy="16" r="2.5"></circle>
+            <path d="M16 4v9.5M16 18.5V28M4 16h9.5M18.5 16H28"></path>
+          </svg>
+          <span class="logo-text">
+            Veloce
+            <strong> Bikes </strong>
+          </span>
         </a>
-       </div>
-       <button class="btn btn-primary btn-block" type="submit">
-        Entrar
-       </button>
-       <p aria-live="polite" class="form-feedback" id="form-msg" role="status">
-       </p>
-      </form>
-      <p class="alt">
-       Ainda n&atilde;o tem conta?
-       <a href="cadastro.html">
-        Cadastre-se
-       </a>
-      </p>
-     </div>
-    </div>
-   </section>
-  </main>
-  <footer class="site-footer">
-   <div class="container footer-grid">
-    <div class="footer-brand">
-     <a class="logo" href="index.html">
-      <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-width="2.5" viewbox="0 0 32 32">
-       <circle cx="16" cy="16" r="12">
-       </circle>
-       <circle cx="16" cy="16" r="2.5">
-       </circle>
-       <path d="M16 4v9.5M16 18.5V28M4 16h9.5M18.5 16H28">
-       </path>
+        <nav aria-label="Principal" class="main-nav" id="main-nav">
+          <ul>
+            <li>
+              <a href="index.html"> In&iacute;cio </a>
+            </li>
+            <li>
+              <a href="catalogo.html"> Cat&aacute;logo </a>
+            </li>
+            <li>
+              <a href="faq.html"> Ajuda </a>
+            </li>
+            <li>
+              <a href="sobre.html"> Sobre </a>
+            </li>
+            <li>
+              <a href="contato.html"> Contato </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a class="hbtn" href="entrar.html" id="account-link"> Entrar </a>
+          <a
+            aria-label="Carrinho, 0 itens"
+            class="hbtn hbtn-cart"
+            href="carrinho.html"
+            id="cart-link"
+          >
+            Carrinho
+            <span id="cart-count"> 0 </span>
+          </a>
+          <button
+            aria-controls="main-nav"
+            aria-expanded="false"
+            class="hbtn menu-toggle"
+            id="menu-toggle"
+            type="button"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="conteudo">
+      <section class="auth-wrap">
+        <div
+          class="auth"
+          style="
+            --art: url('https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?auto=format&amp;fit=crop&amp;w=1200&amp;q=70');
+          "
+        >
+          <div class="auth-art">
+            <h2>Pedale com a gente</h2>
+            <p>
+              Entre para acompanhar seus pedidos e acelerar suas pr&oacute;ximas
+              compras.
+            </p>
+          </div>
+          <div class="auth-card">
+            <h1>Entrar</h1>
+            <p class="lead">Use o e-mail e a senha do seu cadastro.</p>
+            <form id="login-form" novalidate="">
+              <div class="form-group">
+                <label for="email"> E-mail </label>
+                <input
+                  autocomplete="email"
+                  id="email"
+                  required=""
+                  type="email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="senha"> Senha </label>
+                <div class="pw">
+                  <input
+                    autocomplete="current-password"
+                    id="senha"
+                    required=""
+                    type="password"
+                  />
+                  <button
+                    aria-label="Mostrar senha"
+                    class="pw-toggle"
+                    data-target="senha"
+                    type="button"
+                  >
+                    Mostrar
+                  </button>
+                </div>
+              </div>
+              <div class="auth-links">
+                <a href="recuperar-senha.html"> Esqueci minha senha </a>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit">
+                Entrar
+              </button>
+              <p
+                aria-live="polite"
+                class="form-feedback"
+                id="form-msg"
+                role="status"
+              ></p>
+            </form>
+            <p class="alt">
+              Ainda n&atilde;o tem conta?
+              <a href="cadastro.html"> Cadastre-se </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <svg
+              aria-hidden="true"
+              fill="none"
+              focusable="false"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 32 32"
+            >
+              <circle cx="16" cy="16" r="12"></circle>
+              <circle cx="16" cy="16" r="2.5"></circle>
+              <path d="M16 4v9.5M16 18.5V28M4 16h9.5M18.5 16H28"></path>
+            </svg>
+            <span class="logo-text">
+              Veloce
+              <strong> Bikes </strong>
+            </span>
+          </a>
+          <p>
+            Mobilidade, esporte e engenharia sobre duas rodas. Bicicletas MTB,
+            speed, urbanas e e-bikes com atendimento do come&ccedil;o ao fim.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-title">Loja</h2>
+          <ul>
+            <li>
+              <a href="catalogo.html"> Todo o cat&aacute;logo </a>
+            </li>
+            <li>
+              <a href="catalogo.html?cat=mtb"> Mountain Bike </a>
+            </li>
+            <li>
+              <a href="catalogo.html?cat=speed"> Speed / Estrada </a>
+            </li>
+            <li>
+              <a href="catalogo.html?cat=urbana"> Urbanas e e-bikes </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-title">Ajuda</h2>
+          <ul>
+            <li>
+              <a href="faq.html"> Perguntas frequentes </a>
+            </li>
+            <li>
+              <a href="faq.html#tamanho"> Guia de tamanhos </a>
+            </li>
+            <li>
+              <a href="contato.html"> Contato </a>
+            </li>
+            <li>
+              <a href="sobre.html"> Sobre a VeloceBikes </a>
+            </li>
+            <li>
+              <a href="sobre.html#privacidade"> Privacidade </a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-title">Minha conta</h2>
+          <ul>
+            <li>
+              <a href="entrar.html"> Entrar </a>
+            </li>
+            <li>
+              <a href="cadastro.html"> Cadastrar </a>
+            </li>
+            <li>
+              <a href="recuperar-senha.html"> Esqueci minha senha </a>
+            </li>
+            <li>
+              <a href="carrinho.html"> Carrinho </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>
+            &copy; 2026 VeloceBikes. Projeto acad&ecirc;mico do CEUB: loja
+            fict&iacute;cia, sem fins comerciais.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <button
+      aria-controls="a11y-panel"
+      aria-expanded="false"
+      class="a11y-fab"
+      id="a11y-toggle"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        fill="currentColor"
+        focusable="false"
+        viewbox="0 0 24 24"
+      >
+        <circle cx="12" cy="4.5" r="2.2"></circle>
+        <path
+          d="M4 8.6l.5-1.9c3.3.9 11.7.9 15 0l.5 1.9-5.7 1.3v3.1l2.4 7.2-1.9.7L12 14.6l-2.8 6.3-1.9-.7 2.4-7.2V9.9z"
+        ></path>
       </svg>
-      <span class="logo-text">
-       Veloce
-       <strong>
-        Bikes
-       </strong>
-      </span>
-     </a>
-     <p>
-      Mobilidade, esporte e engenharia sobre duas rodas. Bicicletas MTB, speed, urbanas e e-bikes com atendimento do come&ccedil;o ao fim.
-     </p>
-    </div>
-    <div class="footer-links">
-     <h2 class="footer-title">
-      Loja
-     </h2>
-     <ul>
-      <li>
-       <a href="catalogo.html">
-        Todo o cat&aacute;logo
-       </a>
-      </li>
-      <li>
-       <a href="catalogo.html?cat=mtb">
-        Mountain Bike
-       </a>
-      </li>
-      <li>
-       <a href="catalogo.html?cat=speed">
-        Speed / Estrada
-       </a>
-      </li>
-      <li>
-       <a href="catalogo.html?cat=urbana">
-        Urbanas e e-bikes
-       </a>
-      </li>
-     </ul>
-    </div>
-    <div class="footer-links">
-     <h2 class="footer-title">
-      Ajuda
-     </h2>
-     <ul>
-      <li>
-       <a href="faq.html">
-        Perguntas frequentes
-       </a>
-      </li>
-      <li>
-       <a href="faq.html#tamanho">
-        Guia de tamanhos
-       </a>
-      </li>
-      <li>
-       <a href="contato.html">
-        Contato
-       </a>
-      </li>
-      <li>
-       <a href="sobre.html">
-        Sobre a VeloceBikes
-       </a>
-      </li>
-      <li>
-       <a href="sobre.html#privacidade">
-        Privacidade
-       </a>
-      </li>
-     </ul>
-    </div>
-    <div class="footer-links">
-     <h2 class="footer-title">
-      Minha conta
-     </h2>
-     <ul>
-      <li>
-       <a href="entrar.html">
-        Entrar
-       </a>
-      </li>
-      <li>
-       <a href="cadastro.html">
-        Cadastrar
-       </a>
-      </li>
-      <li>
-       <a href="recuperar-senha.html">
-        Esqueci minha senha
-       </a>
-      </li>
-      <li>
-       <a href="carrinho.html">
-        Carrinho
-       </a>
-      </li>
-     </ul>
-    </div>
-   </div>
-   <div class="footer-bottom">
-    <div class="container">
-     <p>
-      &copy; 2026 VeloceBikes. Projeto acad&ecirc;mico do CEUB: loja fict&iacute;cia, sem fins comerciais.
-     </p>
-    </div>
-   </div>
-  </footer>
-  <button aria-controls="a11y-panel" aria-expanded="false" class="a11y-fab" id="a11y-toggle" type="button">
-   <svg aria-hidden="true" fill="currentColor" focusable="false" viewbox="0 0 24 24">
-    <circle cx="12" cy="4.5" r="2.2">
-    </circle>
-    <path d="M4 8.6l.5-1.9c3.3.9 11.7.9 15 0l.5 1.9-5.7 1.3v3.1l2.4 7.2-1.9.7L12 14.6l-2.8 6.3-1.9-.7 2.4-7.2V9.9z">
-    </path>
-   </svg>
-   <span>
-    Acessibilidade
-   </span>
-  </button>
-  <section aria-labelledby="a11y-title" class="a11y-panel" hidden="" id="a11y-panel">
-   <div class="a11y-head">
-    <h2 id="a11y-title">
-     Acessibilidade
-    </h2>
-    <button aria-label="Fechar painel de acessibilidade" id="a11y-close" type="button">
-     &times;
+      <span> Acessibilidade </span>
     </button>
-   </div>
-   <div class="a11y-row">
-    <span id="a11y-size-label">
-     Tamanho do texto:
-     <b id="a11y-font">
-      100%
-     </b>
-    </span>
-    <div aria-labelledby="a11y-size-label" class="a11y-sizes" role="group">
-     <button aria-label="Diminuir texto" data-opt="font-" type="button">
-      A-
-     </button>
-     <button aria-label="Tamanho padr&atilde;o do texto" data-opt="font0" type="button">
-      A
-     </button>
-     <button aria-label="Aumentar texto" data-opt="font+" type="button">
-      A+
-     </button>
-    </div>
-   </div>
-   <div class="a11y-opts">
-    <button aria-pressed="false" class="a11y-opt" data-opt="dark" type="button">
-     Modo escuro
-    </button>
-    <button aria-pressed="false" class="a11y-opt" data-opt="contrast" type="button">
-     Alto contraste
-    </button>
-    <button aria-pressed="false" class="a11y-opt" data-opt="spacing" type="button">
-     Espa&ccedil;amento do texto
-    </button>
-    <button aria-pressed="false" class="a11y-opt" data-opt="links" type="button">
-     Destacar links
-    </button>
-    <button aria-pressed="false" class="a11y-opt" data-opt="readable" type="button">
-     Fonte de leitura f&aacute;cil
-    </button>
-    <button aria-pressed="false" class="a11y-opt" data-opt="motion" type="button">
-     Reduzir movimento
-    </button>
-   </div>
-   <button class="btn btn-outline a11y-reset" data-opt="reset" type="button">
-    Restaurar padr&atilde;o
-   </button>
-  </section>
-  <script defer="" src="data.js">
-  </script>
-  <script defer="" src="script.js">
-  </script>
- </body>
+    <section
+      aria-labelledby="a11y-title"
+      class="a11y-panel"
+      hidden=""
+      id="a11y-panel"
+    >
+      <div class="a11y-head">
+        <h2 id="a11y-title">Acessibilidade</h2>
+        <button
+          aria-label="Fechar painel de acessibilidade"
+          id="a11y-close"
+          type="button"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="a11y-row">
+        <span id="a11y-size-label">
+          Tamanho do texto:
+          <b id="a11y-font"> 100% </b>
+        </span>
+        <div aria-labelledby="a11y-size-label" class="a11y-sizes" role="group">
+          <button aria-label="Diminuir texto" data-opt="font-" type="button">
+            A-
+          </button>
+          <button
+            aria-label="Tamanho padr&atilde;o do texto"
+            data-opt="font0"
+            type="button"
+          >
+            A
+          </button>
+          <button aria-label="Aumentar texto" data-opt="font+" type="button">
+            A+
+          </button>
+        </div>
+      </div>
+      <div class="a11y-opts">
+        <button
+          aria-pressed="false"
+          class="a11y-opt"
+          data-opt="dark"
+          type="button"
+        >
+          Modo escuro
+        </button>
+        <button
+          aria-pressed="false"
+          class="a11y-opt"
+          data-opt="contrast"
+          type="button"
+        >
+          Alto contraste
+        </button>
+        <button
+          aria-pressed="false"
+          class="a11y-opt"
+          data-opt="spacing"
+          type="button"
+        >
+          Espa&ccedil;amento do texto
+        </button>
+        <button
+          aria-pressed="false"
+          class="a11y-opt"
+          data-opt="links"
+          type="button"
+        >
+          Destacar links
+        </button>
+        <button
+          aria-pressed="false"
+          class="a11y-opt"
+          data-opt="readable"
+          type="button"
+        >
+          Fonte de leitura f&aacute;cil
+        </button>
+        <button
+          aria-pressed="false"
+          class="a11y-opt"
+          data-opt="motion"
+          type="button"
+        >
+          Reduzir movimento
+        </button>
+      </div>
+      <button class="btn btn-outline a11y-reset" data-opt="reset" type="button">
+        Restaurar padr&atilde;o
+      </button>
+    </section>
+    <script defer="" src="data.js"></script>
+    <script defer="" src="script.js"></script>
+  </body>
 </html>
